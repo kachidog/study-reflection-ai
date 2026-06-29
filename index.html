@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学習記録AI振り返りアプリ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <p class="eyebrow">STUDY REFLECTION</p>
+        <h1>学習記録AI振り返りアプリ</h1>
+        <p class="description">
+          日々の学習を記録し、1週間の学びをふり返るためのアプリです。
+        </p>
+      </header>
+
+      <nav class="tab-nav" aria-label="アプリの表示切り替え">
+        <button class="tab-button active" type="button" data-tab="record">
+          記録
+        </button>
+        <button class="tab-button" type="button" data-tab="report">
+          レポート
+        </button>
+        <button class="tab-button" type="button" data-tab="reflection">
+          AI振り返り
+        </button>
+      </nav>
+
+      <section class="tab-panel active" id="tab-record">
+        <div class="dashboard-grid record-layout">
+          <div class="panel-stack">
+            <section class="card timer-card" aria-labelledby="timer-title">
+              <div class="section-heading">
+                <h2 id="timer-title">学習タイマー</h2>
+                <span id="timer-status" class="timer-status">停止中</span>
+              </div>
+              <p class="description">
+                学習時間を計測し、計測した時間をそのまま記録フォームへ反映できます。
+              </p>
+              <div id="timer-display" class="timer-display">00:00:00</div>
+              <div class="timer-actions">
+                <button id="timer-start" type="button">開始</button>
+                <button id="timer-pause" type="button">一時停止</button>
+                <button id="timer-reset" class="secondary-button" type="button">
+                  リセット
+                </button>
+                <button id="timer-apply" class="apply-button" type="button">
+                  学習時間に反映
+                </button>
+              </div>
+              <p id="timer-help" class="timer-help">
+                計測後に「学習時間に反映」を押すと、下の学習時間欄へ分単位で入ります。
+              </p>
+            </section>
+
+            <section class="card" aria-labelledby="form-title">
+              <h2 id="form-title">学習を記録する</h2>
+
+              <form id="study-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="date">日付</label>
+                    <input id="date" name="date" type="date" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="minutes">学習時間（分）</label>
+                    <input
+                      id="minutes"
+                      name="minutes"
+                      type="number"
+                      min="1"
+                      placeholder="例：60"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="topic">学習内容</label>
+                  <input
+                    id="topic"
+                    name="topic"
+                    type="text"
+                    placeholder="例：JavaScriptの配列"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="understanding">理解度</label>
+                  <select id="understanding" name="understanding" required>
+                    <option value="">選んでください</option>
+                    <option value="1">1：ほとんど分からなかった</option>
+                    <option value="2">2：少し分かった</option>
+                    <option value="3">3：だいたい分かった</option>
+                    <option value="4">4：よく分かった</option>
+                    <option value="5">5：人に説明できそう</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="note">メモ <span>（任意）</span></label>
+                  <textarea
+                    id="note"
+                    name="note"
+                    rows="3"
+                    placeholder="できたこと・難しかったこと・次にやりたいことなど"
+                  ></textarea>
+                </div>
+
+                <button type="submit">記録を追加する</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="card list-card" aria-labelledby="list-title">
+            <div class="section-heading">
+              <h2 id="list-title">これまでの記録</h2>
+              <span id="record-count">0件</span>
+            </div>
+            <p id="empty-message">
+              まだ記録がありません。最初の1件を追加してみましょう。
+            </p>
+            <ul id="record-list" aria-live="polite"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-report">
+        <div class="dashboard-grid report-layout">
+          <div class="panel-stack">
+            <section class="card" aria-labelledby="weekly-title">
+              <h2 id="weekly-title">直近7日間の学習</h2>
+              <div class="weekly-grid">
+                <div class="metric">
+                  <span>合計時間</span>
+                  <strong><span id="weekly-minutes">0</span> 分</strong>
+                </div>
+                <div class="metric">
+                  <span>学習した日</span>
+                  <strong><span id="weekly-days">0</span> 日</strong>
+                </div>
+                <div class="metric">
+                  <span>平均理解度</span>
+                  <strong><span id="weekly-understanding">-</span> / 5</strong>
+                </div>
+              </div>
+              <p id="weekly-topic" class="weekly-topic">
+                よく学んだテーマ：記録を追加すると表示されます。
+              </p>
+              <p id="weekly-detail" class="description">
+                直近7日間の記録を集計しています。
+              </p>
+            </section>
+
+            <section class="card" aria-labelledby="monthly-title">
+              <div class="section-heading">
+                <h2 id="monthly-title">月間レポート</h2>
+                <span id="monthly-label">今月</span>
+              </div>
+              <div class="weekly-grid">
+                <div class="metric monthly-metric">
+                  <span>月間合計</span>
+                  <strong><span id="monthly-minutes">0</span> 分</strong>
+                </div>
+                <div class="metric monthly-metric">
+                  <span>学習した日</span>
+                  <strong><span id="monthly-days">0</span> 日</strong>
+                </div>
+                <div class="metric monthly-metric">
+                  <span>平均理解度</span>
+                  <strong><span id="monthly-understanding">-</span> / 5</strong>
+                </div>
+              </div>
+              <p id="monthly-topic" class="weekly-topic">
+                今月よく学んだテーマ：記録を追加すると表示されます。
+              </p>
+              <p id="monthly-detail" class="description">
+                今月の学習記録を集計しています。
+              </p>
+            </section>
+          </div>
+
+          <section class="card chart-card" aria-labelledby="chart-title">
+            <div class="section-heading chart-heading">
+              <h2 id="chart-title">日別学習時間グラフ</h2>
+              <span class="chart-note">今月</span>
+            </div>
+            <div id="monthly-chart" class="bar-chart" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-reflection">
+        <section class="card ai-card" aria-labelledby="reflection-title">
+          <div class="section-heading">
+            <h2 id="reflection-title">AI週次振り返り</h2>
+            <span class="free-badge">無料版</span>
+          </div>
+          <p class="description">
+            記録内容から週次振り返りを作ります。ローカルサーバーを起動している場合はGemini APIを使い、通常表示では無料のAI風振り返りを使います。
+          </p>
+          <button id="reflection-button" type="button">週次振り返りを作成する</button>
+          <p id="ai-status" class="ai-status">現在：無料のAI風振り返りモード</p>
+          <div id="reflection-output" class="reflection-output" aria-live="polite">
+            記録を追加してからボタンを押すと、ここに振り返りが表示されます。
+          </div>
+          <details class="prompt-box">
+            <summary>Gemini APIに渡すプロンプト例を見る</summary>
+            <pre id="ai-prompt">記録をもとに自動生成されます。</pre>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
